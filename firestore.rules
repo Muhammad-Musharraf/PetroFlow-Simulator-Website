@@ -1,0 +1,50 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Default safety catch-all
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Global utility helpers
+    function isValidId(id) {
+      return id is string && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isValidConfig(data) {
+      return data.lambda is number &&
+             data.mu is number &&
+             data.c is number &&
+             data.timeOfDay is string &&
+             data.speed is number &&
+             data.separateQueues is bool &&
+             data.vipEnabled is bool &&
+             data.fuelPricePetrol is number &&
+             data.fuelPriceDiesel is number;
+    }
+
+    function isValidReport(data) {
+      return data.ticks is number &&
+             data.totalServed is number &&
+             data.totalArrivals is number &&
+             data.maxQueueLength is number &&
+             data.averageWaitTime is number &&
+             data.fuelSalesRevenue is number &&
+             data.config is map;
+    }
+
+    // Configs collection
+    match /configs/{configId} {
+      allow read: if true;
+      allow create, update: if isValidId(configId) && isValidConfig(request.resource.data);
+      allow delete: if true;
+    }
+
+    // Reports collection
+    match /reports/{reportId} {
+      allow read: if true;
+      allow create: if isValidId(reportId) && isValidReport(request.resource.data);
+      allow delete: if true;
+    }
+  }
+}

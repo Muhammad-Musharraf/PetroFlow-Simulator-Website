@@ -1,0 +1,46 @@
+{
+  "entities": {
+    "SimulationConfig": {
+      "title": "SimulationConfig",
+      "description": "Simulation configuration parameters",
+      "type": "object",
+      "properties": {
+        "lambda": { "type": "number", "description": "Arrival rate lambda" },
+        "mu": { "type": "number", "description": "Service rate mu" },
+        "c": { "type": "number", "description": "Number of pumps" },
+        "timeOfDay": { "type": "string", "description": "Time of day context" },
+        "speed": { "type": "number", "description": "Simulation tick speed multiplier" },
+        "separateQueues": { "type": "boolean", "description": "Whether queues are separate per pump" },
+        "vipEnabled": { "type": "boolean", "description": "Whether VIP lane is enabled" },
+        "fuelPricePetrol": { "type": "number", "description": "Petrol fuel price" },
+        "fuelPriceDiesel": { "type": "number", "description": "Diesel fuel price" }
+      },
+      "required": ["lambda", "mu", "c", "timeOfDay", "speed", "separateQueues", "vipEnabled", "fuelPricePetrol", "fuelPriceDiesel"]
+    },
+    "SimulationReport": {
+      "title": "SimulationReport",
+      "description": "Historical record of a simulation session",
+      "type": "object",
+      "properties": {
+        "ticks": { "type": "number", "description": "Total simulated ticks of the run" },
+        "totalServed": { "type": "number", "description": "Total served cars" },
+        "totalArrivals": { "type": "number", "description": "Total vehicles arrived" },
+        "maxQueueLength": { "type": "number", "description": "Maximum queue length reached" },
+        "averageWaitTime": { "type": "number", "description": "Average wait time in simulation minutes" },
+        "fuelSalesRevenue": { "type": "number", "description": "Total fuel sales revenue USD" },
+        "config": { "type": "object", "description": "The configuration used for this run" }
+      },
+      "required": ["ticks", "totalServed", "totalArrivals", "maxQueueLength", "averageWaitTime", "fuelSalesRevenue", "config"]
+    }
+  },
+  "firestore": {
+    "configs": {
+      "schema": "SimulationConfig",
+      "description": "Saved simulation configurations"
+    },
+    "reports": {
+      "schema": "SimulationReport",
+      "description": "Saved simulation run reports"
+    }
+  }
+}

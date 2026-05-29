@@ -1,0 +1,6 @@
+{
+  "name": "Petrol Pump Queue Simulation System",
+  "description": "An interactive, visual M/M/c and M/M/1 petrol pump queue simulation and management dashboard with real-time statistics, graphs, queue theory calculations, and AI prediction.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
